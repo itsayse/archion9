@@ -1213,5 +1213,30 @@
   }
 </script>
 
+<!-- ===== SECRET PAGE: type "blink", or tap the profile picture 5 times ===== -->
+<script src="secret.js"></script>
+<script>
+  (function(){
+    const WORD = 'blink', TAPS = 5, WINDOW_MS = 2500;
+    let typed = '', taps = [];
+    function reveal(){ if (window.StopBlinking && document.body.classList.contains('started')) window.StopBlinking.open(); }
+    window.addEventListener('keydown', (e) => {
+      if (window.StopBlinking && window.StopBlinking.isOpen) return;
+      if (e.key && e.key.length === 1){
+        typed = (typed + e.key.toLowerCase()).slice(-WORD.length);
+        if (typed === WORD){ typed = ''; reveal(); }
+      }
+    });
+    const pfp = document.getElementById('pfp');
+    if (pfp){
+      pfp.addEventListener('click', () => {
+        const now = Date.now();
+        taps = taps.filter(t => now - t < WINDOW_MS); taps.push(now);
+        if (taps.length >= TAPS){ taps = []; reveal(); }
+      });
+    }
+  })();
+</script>
+
 </body>
 </html>
