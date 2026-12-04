@@ -1219,8 +1219,19 @@
   (function(){
     const WORD = 'blink', TAPS = 5, WINDOW_MS = 2500;
     let typed = '', taps = [];
+
+    // Phones and tablets get the regular website experience. Their browsers
+    // do not support desktop-style movable popup windows reliably.
+    function isTouchDevice(){
+      const touchPointer = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+      const smallViewport = Math.min(window.innerWidth || screen.width, window.innerHeight || screen.height) <= 900;
+      const mobileUA = /Android|iPhone|iPad|iPod|Mobile|Tablet/i.test(navigator.userAgent);
+      return !!(touchPointer || mobileUA || (smallViewport && navigator.maxTouchPoints > 0));
+    }
+
     function reveal(){
       if (!window.StopBlinking || !document.body.classList.contains('started')) return;
+      if (isTouchDevice()) return; // Keep mobile/tablet visitors on the normal site.
 
       // Open a real, separately-created browser popup. Only popups created with
       // window.open() can be moved by page JavaScript in browsers that allow it.
