@@ -150,14 +150,9 @@ function leave() { if (history.state && history.state.stopBlinking) history.back
 function open() {
   if (isOpen) return; isOpen = true; shown = 0;
   // sound first, while we are still inside the visitor's tap or key press
-  // In the bouncing popup, the opener starts song.mp3 synchronously from the
-  // visitor's click/keypress. Do not attempt a second autoplay here.
-  const isBouncingPopup = new URLSearchParams(window.location.search).get('archion-bounce-window') === '1';
-  if (!isBouncingPopup) {
-    if (!song) { song = new Audio(SONG_URL); song.loop = true; song.preload = 'auto'; }
-    try { song.currentTime = 0; } catch (e) {}
-    const p = song.play(); if (p && p.catch) p.catch(() => {});
-  }
+  if (!song) { song = new Audio(SONG_URL); song.loop = true; song.preload = 'auto'; }
+  try { song.currentTime = 0; } catch (e) {}
+  const p = song.play(); if (p && p.catch) p.catch(() => {});
   pausedVideos = Array.from(document.querySelectorAll('video')).filter(v => !v.paused); pausedVideos.forEach(v => v.pause());
 
   overlay = document.createElement('div');
